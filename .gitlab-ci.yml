@@ -16,6 +16,7 @@ default:
   image: registry.gitlab.syncad.com/hive/common-ci-configuration/ci-base-image-ubuntu:ubuntu26.04-pg18-2
   tags:
     - public-runner-docker
+    - $RUNNER_TRUST
 
 build:linux:
   stage: build
