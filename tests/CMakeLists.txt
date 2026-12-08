@@ -68,6 +68,9 @@ endif()
 add_executable( ip_test all_tests.cpp network/ip_tests.cpp )
 target_link_libraries( ip_test fc )
 
+add_executable( conversion_test all_tests.cpp conversion_test.cpp )
+target_link_libraries( conversion_test fc )
+
 add_executable( all_tests all_tests.cpp
                           compress/compress.cpp
                           crypto/aes_test.cpp
