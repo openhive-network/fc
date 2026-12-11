@@ -313,25 +313,23 @@ namespace fc
          ("message", message)
          ;
          
-      std::stringstream out;
-      out << "FC_ASSERT triggered:  "
-          << fc::json::to_string( assert_trip_info ) << std::endl;
+      std::string out = "FC_ASSERT triggered:  " + fc::json::to_string( assert_trip_info ) + "\n";
 
       if( enable_assert_stacktrace )
       {
-         out << "FC_ASSERT / CHAINBASE_THROW_EXCEPTION!" << std::endl;
-         print_stacktrace( out, 128, nullptr, false );
+         out += "FC_ASSERT / CHAINBASE_THROW_EXCEPTION!\n";
+         out += get_stacktrace( 128, nullptr, false );
       }
 
-      wlog( out.str() );
+      wlog( out );
    }
 
    bool enable_record_assert_trip = false;
    bool enable_assert_stacktrace = false;
    string last_assert_expression;
 
-   std::string unpack_error_handler::formMessage(std::function<const char*()> failing_field_name_provider) const {
-      const char* fieldName = failing_field_name_provider();
+   std::string unpack_error_handler::formMessage(const char* (*failing_field_name_provider)(void*), void* provider_context) const {
+      const char* fieldName = failing_field_name_provider(provider_context);
       if( fieldName  ) {
          return std::string("Error unpacking field: ") + type + " " + fieldName;
       } else {
@@ -339,10 +337,10 @@ namespace fc
       }
    }
 
-   void unpack_error_handler::call(std::function<void()> body, std::function<const char*()> failing_field_name_provider) {
+   void unpack_error_handler::call(void (*body)(void*), void* body_context, const char* (*failing_field_name_provider)(void*), void* provider_context) {
       try {
-         body();
-      } FC_RETHROW_EXCEPTIONS( warn, "${msg}", ("msg", formMessage(failing_field_name_provider) ) )
+         body(body_context);
+      } FC_RETHROW_EXCEPTIONS( warn, "${msg}", ("msg", formMessage(failing_field_name_provider, provider_context) ) )
    }
 
 } // fc

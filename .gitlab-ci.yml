@@ -16,6 +16,7 @@ default:
   image: registry.gitlab.syncad.com/hive/common-ci-configuration/ci-base-image-ubuntu:ubuntu26.04-pg18-2
   tags:
     - public-runner-docker
+    - $RUNNER_TRUST
 
 build:linux:
   stage: build
@@ -54,3 +55,5 @@ test:
     - echo "=== saturation_test ===" && time ./tests/saturation_test
     - echo "=== ecdsa_canon_test ===" && time ./tests/ecdsa_canon_test
     - echo "=== ecc_test ===" && time ./tests/ecc_test testpassword /tmp/ecc_interop.dat
+    - echo "=== ip_test ===" && time ./tests/ip_test --log_level=test_suite
+    - echo "=== conversion_test ===" && time ./tests/conversion_test --log_level=test_suite
